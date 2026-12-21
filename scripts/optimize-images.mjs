@@ -9,7 +9,6 @@ const OUT = 'public';
 const MAX_WIDTH = 1600;
 const EXT = new Set(['.jpg', '.jpeg', '.png', '.webp']);
 
-// Ubah nama menjadi slug: huruf kecil, tanpa spasi/karakter aneh
 const slugify = (name) =>
   name
     .toLowerCase()
@@ -24,7 +23,6 @@ async function* walk(dir) {
   }
 }
 
-// Lewati kalau hasil sudah ada dan lebih baru dari file asli
 async function isFresh(source, target) {
   const done = await stat(target).catch(() => null);
   return Boolean(done && done.mtimeMs >= (await stat(source)).mtimeMs);
@@ -41,23 +39,21 @@ for await (const file of walk(SRC)) {
     await mkdir(path.dirname(target), { recursive: true });
     await sharp(file)
       .rotate()
-      // Logo cukup kecil; foto produk maksimal MAX_WIDTH
-      .resize({ width: parts[0] === 'brand' ? 256 : MAX_WIDTH, withoutEnlargement: true })
-      .webp({ quality: 78 })
+      .resize({ width: parts[0] === 'profile' ? 800 : MAX_WIDTH, withoutEnlargement: true })
+      .webp({ quality: 82 })
       .toFile(target);
     count++;
     console.log(`✓ ${rel} -> ${target}`);
   }
 
-  // Sampul produk (01) juga dibuat versi JPG kecil untuk pratinjau link WhatsApp/medsos,
-  // karena WhatsApp tidak selalu menampilkan pratinjau WebP
-  if (parts[0] === 'products' && base === '01') {
+  // Khusus foto profil buat juga og.jpg
+  if (parts[0] === 'profile') {
     const og = path.join(OUT, ...parts, 'og.jpg');
     if (!(await isFresh(file, og))) {
       await sharp(file)
         .rotate()
-        .resize({ width: 600, withoutEnlargement: true })
-        .jpeg({ quality: 78, mozjpeg: true })
+        .resize({ width: 600, height: 450, fit: 'cover', position: 'top' })
+        .jpeg({ quality: 80, mozjpeg: true })
         .toFile(og);
       count++;
       console.log(`✓ ${rel} -> ${og}`);

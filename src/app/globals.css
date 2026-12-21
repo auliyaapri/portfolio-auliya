@@ -1,58 +1,35 @@
 @import 'tailwindcss';
 
+/* Varian dark: mengikuti atribut data-theme, bukan setelan OS */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
 /*
- * Palet warna (ganti sesuai brand). Semua komponen memakai token ini.
- * Mode gelap (default) dan mode terang. Cek kontras teks minimal 4.5:1 saat mengganti warna.
- * Tema dipasang lewat atribut data-theme di <html> (lihat public/theme-init.js).
- * Kelas .theme-dark memaksa palet gelap di area tertentu (teks di atas foto/video).
+ * Tema "Sage Studio": abu terang bersih, aksen biru kobalt + hijau sage (seperti referensi).
+ * Mode terang saja. Kontras teks dicek >= 4.5:1.
  */
-:root,
-.theme-dark {
-  color-scheme: dark;
-  --background: #16130f;
-  --surface: #1f1a15;
-  --surface-2: #2a231c;
-  --foreground: #f3ece2;
-  --muted: #b8ab99;
-  --accent: #d39a5c;
-  --accent-strong: #e7b27a;
-  --sage: #8fae94;
-  --line: rgb(243 236 226 / 0.12);
-}
-
 :root {
-  /* Warna latar halaman; TIDAK ikut diganti .theme-dark (untuk gradasi penyambung section) */
-  --page: #16130f;
-}
-
-/* Kontras teks di mode terang sudah dicek ≥ 4.5:1 terhadap latar krem */
-:root[data-theme='light'] {
   color-scheme: light;
-  --page: #f7f1e8;
-  --background: #f7f1e8;
-  --surface: #efe6d8;
-  --surface-2: #e5d8c4;
-  --foreground: #2a211a;
-  --muted: #6b5d4f;
-  --accent: #95561f;
-  --accent-strong: #7a4416;
-  --sage: #4f6e55;
-  --line: rgb(42 33 26 / 0.14);
+  --background: #f1f1ef;
+  --surface: #fafaf8;
+  --surface-2: #e7e8e3;
+  --foreground: #16181c;
+  --muted: #5d6168;
+  --accent: #1f4fd1;
+  --sage: #a3ad9b;
+  --sage-deep: #6f7c66;
+  --brand: #1d1f22;
+  --brand-2: #2a2d31;
+  --line: rgb(22 24 28 / 0.1);
 }
 
-.theme-dark {
-  color: var(--foreground);
-}
-
-/* Transisi halus saat ganti tema (hanya warna) */
 html.theme-transition,
 html.theme-transition *,
 html.theme-transition *::before,
 html.theme-transition *::after {
   transition:
-    background-color 0.5s ease,
-    border-color 0.5s ease,
-    color 0.5s ease !important;
+    background-color 0.4s ease,
+    border-color 0.4s ease,
+    color 0.4s ease !important;
 }
 
 @theme inline {
@@ -62,36 +39,99 @@ html.theme-transition *::after {
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
-  --color-accent-strong: var(--accent-strong);
   --color-sage: var(--sage);
+  --color-sage-deep: var(--sage-deep);
+  --color-brand: var(--brand);
+  --color-brand-2: var(--brand-2);
   --color-line: var(--line);
-  --color-page: var(--page);
-  --font-sans: var(--font-geist-sans);
-  --font-serif: var(--font-cormorant);
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-head), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, monospace;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
+  overflow-x: hidden;
 }
 
 ::selection {
   background: var(--accent);
-  color: var(--background);
+  color: #fff;
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent-strong);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
-/* ---------- Animasi ---------- */
+/* Panel kartu putih lembut */
+.panel {
+  border: 1px solid var(--line);
+  border-radius: 0.875rem;
+  background: var(--surface);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.04),
+    0 12px 30px -18px rgb(0 0 0 / 0.18);
+}
 
-@keyframes fade-up {
+/* Label kecil kapital berjarak */
+.eyebrow {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* Garis tipis dekoratif bergaya HUD */
+.hud-ring {
+  border: 1px solid rgb(22 24 28 / 0.12);
+  border-radius: 9999px;
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Animasi */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.6) rotate(45deg);
+    opacity: 0.5;
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes rise {
   from {
     opacity: 0;
     transform: translateY(28px);
@@ -101,223 +141,171 @@ body {
     transform: none;
   }
 }
-
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@keyframes ken-burns {
-  from {
-    transform: scale(1.12);
-  }
-  to {
-    transform: scale(1);
-  }
-}
-
-@keyframes wa-pulse {
-  0% {
-    box-shadow: 0 0 0 0 rgb(37 211 102 / 0.55);
-  }
-  70% {
-    box-shadow: 0 0 0 18px rgb(37 211 102 / 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgb(37 211 102 / 0);
-  }
-}
-
-@keyframes scroll-dot {
-  0% {
-    transform: translateY(0);
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(14px);
-    opacity: 0;
-  }
-}
-
-/* Animasi masuk saat halaman dibuka (hero) */
-.animate-in {
-  animation: fade-up 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  animation-delay: var(--delay, 0ms);
-}
-
-.animate-ken-burns {
-  animation: ken-burns 14s ease-out both;
-}
-
-.animate-wa-pulse {
-  animation: wa-pulse 2.4s ease-out infinite;
-}
-
-.animate-scroll-dot {
-  animation: scroll-dot 1.6s ease-in-out infinite;
-}
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee var(--duration, 40s) linear infinite;
-}
-
-.marquee:hover .marquee-track {
-  animation-play-state: paused;
-}
-
-/*
- * Muncul saat di-scroll (dipicu RevealObserver).
- * Varian: .reveal (naik), + .reveal-left / .reveal-right / .reveal-zoom / .reveal-blur.
- * Memakai animation (bukan transition) agar tidak bentrok dengan efek hover.
- */
-@keyframes reveal-up {
-  from {
-    opacity: 0;
-    transform: translateY(48px);
-  }
-}
-@keyframes reveal-left {
-  from {
-    opacity: 0;
-    transform: translateX(-72px);
-  }
-}
-@keyframes reveal-right {
-  from {
-    opacity: 0;
-    transform: translateX(72px);
-  }
-}
-@keyframes reveal-zoom {
-  from {
-    opacity: 0;
-    transform: scale(0.86);
-  }
-}
-@keyframes reveal-blur {
-  from {
-    opacity: 0;
-    filter: blur(14px);
-    transform: translateY(24px);
-  }
-}
-
-.reveal-ready .reveal:not(.is-visible) {
-  opacity: 0;
-}
-.reveal.is-visible {
-  animation: reveal-up 0.95s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms) backwards;
-}
-.reveal.reveal-left.is-visible {
-  animation-name: reveal-left;
-}
-.reveal.reveal-right.is-visible {
-  animation-name: reveal-right;
-}
-.reveal.reveal-zoom.is-visible {
-  animation-name: reveal-zoom;
-}
-.reveal.reveal-blur.is-visible {
-  animation-name: reveal-blur;
-}
-
-/* Gambar yang tersingkap seperti tirai */
-@keyframes curtain {
-  from {
-    clip-path: inset(0 0 100% 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-.reveal.reveal-curtain.is-visible {
-  animation-name: curtain;
-  animation-duration: 1.3s;
-}
-
-/* ---------- Room select ("pilih karakter") ---------- */
-@keyframes stage-in {
-  from {
-    opacity: 0;
-    transform: scale(1.14);
-    filter: blur(10px) saturate(0.4);
-  }
-}
-@keyframes slide-in-left {
-  from {
-    opacity: 0;
-    transform: translateX(-60px);
-  }
-}
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-}
-@keyframes bob {
+@keyframes blink {
   50% {
-    transform: translate(-50%, -5px);
-  }
-}
-@keyframes flash {
-  from {
-    opacity: 0.55;
-  }
-  to {
     opacity: 0;
   }
 }
-.animate-stage {
-  animation: stage-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-.animate-slide-in {
-  animation: slide-in-left 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-.animate-rise {
-  animation: rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-delay: var(--delay, 0ms);
-}
-.animate-bob {
-  animation: bob 1.2s ease-in-out infinite;
-}
-.animate-flash {
-  animation: flash 0.6s ease-out both;
-}
-
-/* ---------- Kutipan ---------- */
-@keyframes progress {
-  from {
-    width: 0;
+@keyframes bounce-down {
+  0%,
+  100% {
+    transform: translateY(0);
   }
-  to {
-    width: 100%;
+  50% {
+    transform: translateY(6px);
   }
 }
-.animate-quote {
-  animation: reveal-blur 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+
+.animate-float {
+  animation: float 5s ease-in-out infinite;
 }
-.animate-progress {
-  animation: progress var(--duration, 7s) linear both;
+.animate-float-slow {
+  animation: float 7s ease-in-out infinite;
+}
+.animate-spin-slow {
+  animation: spin-slow 24s linear infinite;
+}
+.animate-twinkle {
+  animation: twinkle 2.6s ease-in-out infinite;
+}
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+.animate-bounce-down {
+  animation: bounce-down 1.6s ease-in-out infinite;
+}
+.caret {
+  animation: blink 1s step-end infinite;
+}
+.rise {
+  opacity: 0;
+  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  animation-delay: var(--d, 0ms);
 }
 
-/* Hormati pengguna yang meminta gerakan minimal */
+/* Animasi scroll: aktif hanya bila JS memasang reveal-ready */
+.reveal-ready .reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal-ready .reveal-left {
+  transform: translateX(-40px);
+}
+.reveal-ready .reveal-right {
+  transform: translateX(40px);
+}
+.reveal-ready .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   *,
-  ::before,
-  ::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-  .reveal {
+  *::before,
+  *::after {
     animation: none !important;
-    opacity: 1 !important;
+  }
+  .rise {
+    opacity: 1;
+  }
+  .reveal-ready .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Efek kilau tombol */
+@keyframes shine {
+  from {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  to {
+    transform: translateX(220%) skewX(-20deg);
+  }
+}
+.shine {
+  position: relative;
+  overflow: hidden;
+}
+.shine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.45), transparent);
+  transform: translateX(-120%) skewX(-20deg);
+}
+.shine:hover::after {
+  animation: shine 0.9s ease;
+}
+
+/* Animasi terikat scroll (browser modern; selain itu tampil statis) */
+@supports (animation-timeline: view()) {
+  @keyframes drift-up {
+    to {
+      transform: translateY(-18%);
+      opacity: 0.4;
+    }
+  }
+  .scroll-drift {
+    animation: drift-up linear both;
+    animation-timeline: view();
+    animation-range: exit 0% exit 100%;
+  }
+  @keyframes grow-y {
+    from {
+      transform: scaleY(0);
+    }
+    to {
+      transform: scaleY(1);
+    }
+  }
+  .scroll-grow {
+    transform-origin: top;
+    animation: grow-y linear both;
+    animation-timeline: view();
+    animation-range: entry 20% cover 60%;
+  }
+  @keyframes zoom-out {
+    from {
+      transform: scale(1.25);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+  .scroll-zoom {
+    animation: zoom-out linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 50%;
+  }
+  @keyframes grow-x {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  .scroll-grow-x {
+    transform-origin: left;
+    animation: grow-x linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 45%;
+  }
+  @keyframes ring-fill {
+    from {
+      stroke-dasharray: 0 100;
+    }
+  }
+  .scroll-ring {
+    animation: ring-fill linear both;
+    animation-timeline: view();
+    animation-range: entry 20% cover 50%;
   }
 }

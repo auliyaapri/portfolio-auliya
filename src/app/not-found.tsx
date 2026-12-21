@@ -1,29 +1,29 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
-export const metadata: Metadata = { title: 'Halaman Tidak Ditemukan' };
+export const metadata: Metadata = { title: '404 - Halaman Tidak Ditemukan' };
 
-// Halaman 404 custom (diekspor menjadi out/404.html)
 export default function NotFound() {
   return (
-    <section className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center gap-5 px-4 py-24 text-center">
-      <p className="animate-in font-serif text-8xl text-accent">404</p>
-      <h1 className="animate-in font-serif text-3xl sm:text-5xl">Halaman Tidak Ditemukan</h1>
-      <p className="text-muted">Maaf, halaman yang Anda cari tidak ada atau sudah dipindahkan.</p>
-      <div className="mt-4 flex flex-wrap justify-center gap-3">
+    <main
+      id="konten"
+      className="mx-auto flex min-h-[70vh] w-full max-w-2xl flex-col items-center justify-center px-6 py-20 text-center"
+    >
+      <span className="label text-accent">Status 404</span>
+      <h1 className="mt-3 font-display text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
+        Halaman tidak ditemukan
+      </h1>
+      <p className="mt-4 text-muted">
+        Halaman yang Anda tuju mungkin telah dipindahkan atau tautan tidak valid.
+      </p>
+      <div className="mt-8">
         <Link
           href="/"
-          className="rounded-full bg-accent px-6 py-3 text-sm font-semibold text-background hover:bg-accent-strong"
+          className="inline-flex items-center gap-2 rounded-none border border-foreground bg-foreground px-6 py-3 font-mono text-xs uppercase tracking-wider text-background transition-colors hover:border-accent hover:bg-accent hover:text-white"
         >
-          Kembali ke Beranda
-        </Link>
-        <Link
-          href="/produk"
-          className="rounded-full border border-line px-6 py-3 text-sm hover:border-accent"
-        >
-          Lihat Katalog
+          ← Kembali ke Beranda
         </Link>
       </div>
-    </section>
+    </main>
   );
 }
