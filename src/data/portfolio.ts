@@ -1,0 +1,193 @@
+﻿// Data portfolio, diambil dari CV dan catatan proyek.
+
+export type Project = {
+  id: string;
+  year: string;
+  title: string;
+  kind: string;
+  summary: string;
+  points: readonly string[];
+  stack: readonly string[];
+  links?: readonly { label: string; href: string }[];
+  /** Bidang industri projek. */
+  field: string;
+  /** Path gambar di public/, mis. '/projects/kawis.webp'. Kosongkan untuk placeholder. */
+  image?: string;
+  /** Screenshot tambahan untuk halaman detail. */
+  gallery?: readonly { src: string; caption: string }[];
+};
+
+export const projects: readonly Project[] = [
+  {
+    id: 'kawis',
+    year: 'Kerja',
+    title: 'KAI Wisata B2C (KAWIS)',
+    kind: 'Platform pemesanan wisata',
+    summary:
+      'Platform pemesanan online untuk pelanggan KAI Wisata: tiket kereta, hotel, tiket atraksi (Lawang Sewu, Museum Ambarawa), paket tour, dan travel planner.',
+    points: [
+      'Mengembangkan CMS admin dan REST API (/api/b2c/*) yang melayani frontend B2C.',
+      'Mengintegrasikan API vendor B2B: wholesale engine kereta dan tour, hotel, serta tiket atraksi, untuk alur hold, order, dan penerbitan tiket.',
+      'Pembayaran Midtrans Snap: verifikasi signature callback, rekonsiliasi pembayaran kedaluwarsa, dan pemulihan tiket gagal terbit.',
+      'Pipeline sinkronisasi data vendor terjadwal dengan PostgreSQL advisory lock agar tidak berjalan ganda.',
+      'Menindaklanjuti temuan audit keamanan Qualys: CSP, CSRF, rate limiting, cookie hardening, dan session server-side di Redis.',
+      'Checkout paket tour dengan add-on kereta pergi/pulang, validasi identitas penumpang, dan pengecekan sisa kursi.',
+    ],
+    stack: ['Python', 'Flask', 'PostgreSQL', 'Redis', 'Midtrans', 'REST API', 'HTMX'],
+    field: 'Pariwisata & Transportasi',
+    image: '/projects/kawis.webp',
+    gallery: [{ src: '/projects/kawis-office.webp', caption: 'Halaman login CMS back-office' }],
+    links: [
+      { label: 'Situs B2C', href: 'https://kai-wisata.bumitec-app.com/' },
+      { label: 'Back-office', href: 'https://kawis-b2c-office.bumitec-app.com/' },
+    ],
+  },
+  {
+    id: 'gahar',
+    year: 'Kerja',
+    title: 'Gahar',
+    kind: 'Sistem operasi ground handling bandara',
+    summary:
+      'Sistem berbasis web untuk operasi ground handling bandara yang melayani maskapai seperti Batik Air, Garuda Indonesia, dan Citilink. Mendigitalkan proses turnaround pesawat, dari dispatch kru sampai pelaporan per maskapai.',
+    points: [
+      'Modul dispatch untuk penugasan penerbangan dan alokasi personel.',
+      'Pelacakan ground time real-time (Block On, GH Finish, Block Off) dengan hitungan AHT dan deviasi delay otomatis.',
+      'Laporan PDF khusus tiap maskapai (Ramp Activity Checklist) memakai WeasyPrint.',
+      'Audit trail, activity feed, lampiran, dan persetujuan dengan tanda tangan digital.',
+    ],
+    stack: ['Python', 'Flask', 'PostgreSQL', 'SQLAlchemy', 'HTMX', 'Tailwind CSS', 'Jinja2'],
+    field: 'Aviasi · Ground Handling',
+    image: '/projects/gahar.webp',
+    links: [{ label: 'Buka Gahar', href: 'https://gahar.aviacd.com/' }],
+  },
+  {
+    id: 'allgo',
+    year: 'Kerja',
+    title: 'Allgo (ANC)',
+    kind: 'Sistem kargo udara Aero Nusantara Cargo',
+    // TODO: ganti dengan data asli (ringkasan, poin, dan stack belum dari catatan)
+    summary:
+      'Aplikasi web untuk operasional kargo udara Aero Nusantara Cargo (ANC): pengelolaan pengiriman dari gudang sampai pesawat.',
+    points: ['Pengembangan fitur operasional kargo dan dashboard internal.'],
+    stack: ['Python', 'Flask', 'PostgreSQL'],
+    field: 'Aviasi · Logistik Kargo',
+    image: '/projects/allgo.webp',
+    links: [{ label: 'Buka demo', href: 'https://demo.allgo.co.id/login' }],
+  },
+  {
+    id: 'margo',
+    year: '2024',
+    title: 'The Margo Hotel',
+    kind: 'Aplikasi web hotel, magang di Mora Telematika Indonesia',
+    summary:
+      'Aplikasi web untuk The Margo Hotel dengan sisi admin, customer, dan tamu, termasuk tampilan responsif yang diakses lewat TV di kamar hotel.',
+    points: [
+      'Fitur manajemen tamu dan promosi khusus.',
+      'Antarmuka responsif untuk akses dari TV kamar.',
+      'Pengujian fungsionalitas dan keamanan sistem.',
+    ],
+    stack: ['PHP', 'CodeIgniter 4', 'JavaScript', 'Bootstrap'],
+    field: 'Perhotelan',
+  },
+  {
+    id: 'toko',
+    year: '2024',
+    title: 'Toko Online',
+    kind: 'E-commerce multi-toko',
+    summary:
+      'Sistem pendaftaran toko dan dashboard analitik penjual, dibangun lewat bootcamp BuildWithAngga.',
+    points: [
+      'Backend Laravel dengan frontend Vue.js.',
+      'Integrasi API wilayah untuk ongkir dan Midtrans untuk pembayaran.',
+    ],
+    stack: ['Laravel', 'Vue.js', 'MySQL', 'Midtrans'],
+    field: 'E-commerce',
+    links: [
+      {
+        label: 'Kode di GitHub',
+        href: 'https://github.com/auliyaapri/Full-Stack-Web-Developer-Toko-Online',
+      },
+    ],
+  },
+  {
+    id: 'ebook',
+    year: '2023–24',
+    title: 'Ebook Online',
+    kind: 'Frontend toko buku digital',
+    summary: 'Frontend website ebook untuk pembaca dengan fokus pada alur pembayaran.',
+    points: ['Antarmuka Vue.js yang terhubung ke API Laravel.'],
+    stack: ['Vue.js', 'Laravel', 'Tailwind CSS'],
+    field: 'Edukasi · Toko digital',
+    links: [{ label: 'Kode di GitHub', href: 'https://github.com/auliyaapri/vue-ebook' }],
+  },
+];
+
+export const skillGroups = [
+  {
+    name: 'Backend',
+    items: ['Python (Flask)', 'PHP (Laravel, CodeIgniter 4)', 'REST API', 'Redis'],
+  },
+  { name: 'Frontend', items: ['HTMX', 'Vue.js', 'Tailwind CSS', 'Bootstrap', 'JavaScript'] },
+  { name: 'Database', items: ['PostgreSQL', 'SQLAlchemy', 'MySQL'] },
+  { name: 'Integrasi', items: ['Midtrans', 'API vendor B2B', 'WeasyPrint (PDF)', 'APScheduler'] },
+] as const;
+
+export const education = {
+  school: 'Universitas Bina Sarana Informatika',
+  major: 'S1 Sistem Informasi',
+  period: '2021 – sekarang',
+  gpa: 'IPK 3,88',
+  notes: [
+    'Sertifikat Kompetensi Pengembang Perangkat Lunak dari LSP UBSI (BNSP).',
+    'Peserta kompetisi PIKMI dengan framework CodeIgniter.',
+  ],
+} as const;
+
+export const certificates = [
+  'Bootcamp Front-end Developer: Mastering Vue JS 3, BuildWithAngga',
+  'Full-Stack Web Developer: Toko Online, BuildWithAngga',
+  'Basic Front End Web Development, Haltev IT Learning Center',
+] as const;
+
+// Tools ditampilkan sebagai ubin ikon (huruf singkatan + warna khas).
+export const tools = [
+  { name: 'Python', abbr: 'Py', color: '#3776ab' },
+  { name: 'Flask', abbr: 'Fl', color: '#e5e5e5' },
+  { name: 'PostgreSQL', abbr: 'Pg', color: '#4169e1' },
+  { name: 'Redis', abbr: 'Rd', color: '#dc382d' },
+  { name: 'Laravel', abbr: 'Lv', color: '#ff2d20' },
+  { name: 'Vue.js', abbr: 'Vu', color: '#42b883' },
+  { name: 'HTMX', abbr: 'Hx', color: '#3d72d7' },
+  { name: 'Tailwind', abbr: 'Tw', color: '#38bdf8' },
+  { name: 'MySQL', abbr: 'My', color: '#00758f' },
+  { name: 'Midtrans', abbr: 'Mt', color: '#f5b014' },
+] as const;
+
+// Persentase kemampuan bahasa. TODO: ganti dengan data asli
+export const languages = [
+  { name: 'Indonesia', level: 100 },
+  { name: 'Inggris', level: 60 },
+] as const;
+
+// Perjalanan karier untuk timeline "Tentang Saya".
+export const journey = [
+  { when: '2021', title: 'Mulai kuliah S1 SI', place: 'Universitas BSI', image: undefined },
+  {
+    when: '2024',
+    title: 'Magang Web Developer',
+    place: 'Mora Telematika · The Margo Hotel',
+    image: undefined,
+  },
+  {
+    when: 'Kerja',
+    title: 'KAI Wisata B2C',
+    place: 'Pariwisata & transportasi',
+    image: '/projects/kawis.webp',
+  },
+  {
+    when: 'Kerja',
+    title: 'Gahar & Allgo',
+    place: 'Sistem aviasi & kargo',
+    image: '/projects/gahar.webp',
+  },
+] as const;
