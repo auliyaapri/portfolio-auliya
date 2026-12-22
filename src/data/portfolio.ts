@@ -20,27 +20,23 @@ export type Project = {
 export const projects: readonly Project[] = [
   {
     id: 'kawis',
-    year: 'Kerja',
+    year: '2025–sekarang',
     title: 'KAI Wisata B2C (KAWIS)',
-    kind: 'Platform pemesanan wisata',
+    kind: 'Full Stack Developer · Platform pemesanan wisata',
     summary:
-      'Platform pemesanan online untuk pelanggan KAI Wisata: tiket kereta, hotel, tiket atraksi (Lawang Sewu, Museum Ambarawa), paket tour, dan travel planner.',
+      'Platform pemesanan online KAI Wisata untuk tiket kereta, hotel, tiket atraksi (Lawang Sewu, Museum Ambarawa), dan paket bundling tour + kereta. Saya mengerjakan CMS/back-office, REST API, dan frontend pelanggan, sampai rilis ke server KAI.',
     points: [
-      'Mengembangkan CMS admin dan REST API (/api/b2c/*) yang melayani frontend B2C.',
-      'Mengintegrasikan API vendor B2B: wholesale engine kereta dan tour, hotel, serta tiket atraksi, untuk alur hold, order, dan penerbitan tiket.',
-      'Pembayaran Midtrans Snap: verifikasi signature callback, rekonsiliasi pembayaran kedaluwarsa, dan pemulihan tiket gagal terbit.',
-      'Pipeline sinkronisasi data vendor terjadwal dengan PostgreSQL advisory lock agar tidak berjalan ganda.',
-      'Menindaklanjuti temuan audit keamanan Qualys: CSP, CSRF, rate limiting, cookie hardening, dan session server-side di Redis.',
-      'Checkout paket tour dengan add-on kereta pergi/pulang, validasi identitas penumpang, dan pengecekan sisa kursi.',
+      'Mengembangkan CMS admin dan REST API (/api/b2c/*) serta frontend pelanggan B2C.',
+      'Mengintegrasikan API wholesale B2B untuk kereta, paket tour, hotel, dan tiket atraksi: sinkronisasi jadwal dan allotment, hold, order, serta penerbitan tiket dan voucher.',
+      'Pembayaran Midtrans Snap: verifikasi callback, pengecekan status langsung ke Midtrans agar pesanan langsung lunas, rekonsiliasi pembayaran kedaluwarsa, dan pemulihan tiket gagal terbit.',
+      'Menyesuaikan alur pembatalan dengan kebijakan paket non-refundable: pembatalan lewat admin CMS yang ikut memperbarui status pesanan dan pembayaran.',
+      'Menindaklanjuti temuan audit keamanan (pen test): pembatasan percobaan login, CSRF, CSP, sesi terenkripsi, dan pencatatan IP audit yang andal.',
+      'Rilis lewat Git tag dan Jenkins ke lingkungan beta, pengujian end-to-end, dan dokumentasi bukti uji.',
     ],
-    stack: ['Python', 'Flask', 'PostgreSQL', 'Redis', 'Midtrans', 'REST API', 'HTMX'],
+    stack: ['Python', 'Flask', 'PostgreSQL', 'Redis', 'Midtrans', 'REST API', 'HTMX', 'Jenkins'],
     field: 'Pariwisata & Transportasi',
     image: '/projects/kawis.webp',
     gallery: [{ src: '/projects/kawis-office.webp', caption: 'Halaman login CMS back-office' }],
-    links: [
-      { label: 'Situs B2C', href: 'https://kai-wisata.bumitec-app.com/' },
-      { label: 'Back-office', href: 'https://kawis-b2c-office.bumitec-app.com/' },
-    ],
   },
   {
     id: 'gahar',
@@ -130,6 +126,7 @@ export const skillGroups = [
   { name: 'Frontend', items: ['HTMX', 'Vue.js', 'Tailwind CSS', 'Bootstrap', 'JavaScript'] },
   { name: 'Database', items: ['PostgreSQL', 'SQLAlchemy', 'MySQL'] },
   { name: 'Integrasi', items: ['Midtrans', 'API vendor B2B', 'WeasyPrint (PDF)', 'APScheduler'] },
+  { name: 'DevOps & Keamanan', items: ['Jenkins (CI/CD)', 'Git', 'Web Security (CSRF, CSP, rate limiting)'] },
 ] as const;
 
 export const education = {
@@ -179,8 +176,8 @@ export const journey = [
     image: undefined,
   },
   {
-    when: 'Kerja',
-    title: 'KAI Wisata B2C',
+    when: '2025',
+    title: 'Full Stack Developer · KAI Wisata B2C',
     place: 'Pariwisata & transportasi',
     image: '/projects/kawis.webp',
   },
