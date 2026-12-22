@@ -158,6 +158,7 @@ export const tools = [
   { name: 'Tailwind', abbr: 'Tw', color: '#38bdf8' },
   { name: 'MySQL', abbr: 'My', color: '#00758f' },
   { name: 'Midtrans', abbr: 'Mt', color: '#f5b014' },
+  { name: 'Jenkins', abbr: 'Jk', color: '#d24939' },
 ] as const;
 
 // Persentase kemampuan bahasa. TODO: ganti dengan data asli
