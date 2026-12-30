@@ -59,6 +59,28 @@ export const projects: readonly Project[] = [
     stack: ['Python', 'Flask', 'PostgreSQL', 'SQLAlchemy', 'HTMX', 'Tailwind CSS', 'Jinja2'],
     field: 'Aviasi · Ground Handling',
     image: '/projects/gahar.webp',
+    gallery: [
+      {
+        src: '/projects/gahar-dashboard.webp',
+        caption: 'Dashboard operasional: penerbangan, ground time, dan personel (data disamarkan)',
+      },
+      {
+        src: '/projects/gahar-groundtime.webp',
+        caption: 'Daftar ground time per penerbangan (data disamarkan)',
+      },
+      {
+        src: '/projects/gahar-aktivitas.webp',
+        caption: 'Pencatatan Block On, GH Finish, Block Off, dan foto bukti (data disamarkan)',
+      },
+      {
+        src: '/projects/gahar-ringkasan.webp',
+        caption: 'Status ground time dan rata-rata performa aktivitas (data disamarkan)',
+      },
+      {
+        src: '/projects/gahar-kpi.webp',
+        caption: 'Target waktu tiap aktivitas (data disamarkan)',
+      },
+    ],
     links: [{ label: 'Buka Gahar', href: 'https://gahar.aviacd.com/' }],
   },
   {
