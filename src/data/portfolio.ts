@@ -36,7 +36,12 @@ export const projects: readonly Project[] = [
     stack: ['Python', 'Flask', 'PostgreSQL', 'Redis', 'Midtrans', 'REST API', 'HTMX', 'Jenkins'],
     field: 'Pariwisata & Transportasi',
     image: '/projects/kawis.webp',
-    gallery: [{ src: '/projects/kawis-office.webp', caption: 'Halaman login CMS back-office' }],
+    gallery: [
+      { src: '/projects/kawis-office.webp', caption: 'Halaman login CMS back-office' },
+      { src: '/projects/kawis-cms-dashboard.webp', caption: 'Dashboard CMS dan status sinkronisasi' },
+      { src: '/projects/kawis-cms-paket.webp', caption: 'Kelola paket bundling (harga disamarkan)' },
+      { src: '/projects/kawis-cms-kereta.webp', caption: 'Kelola produk kereta (data penjualan disamarkan)' },
+    ],
   },
   {
     id: 'gahar',
@@ -68,7 +73,35 @@ export const projects: readonly Project[] = [
     stack: ['Python', 'Flask', 'PostgreSQL'],
     field: 'Aviasi · Logistik Kargo',
     image: '/projects/allgo.webp',
+    gallery: [
+      { src: '/projects/allgo-flight.webp', caption: 'Jadwal penerbangan kargo (data disamarkan)' },
+      { src: '/projects/allgo-booking.webp', caption: 'Daftar booking kargo (data disamarkan)' },
+      { src: '/projects/allgo-maintenance.webp', caption: 'Dashboard maintenance pesawat (data disamarkan)' },
+    ],
     links: [{ label: 'Buka demo', href: 'https://demo.allgo.co.id/login' }],
+  },
+  {
+    id: 'gezellig',
+    year: '2025',
+    title: 'Gezellig Cafe',
+    kind: 'Projek skripsi · Reservasi cafe online',
+    summary:
+      'Sistem reservasi meja dan ruangan untuk cafe secara online, lengkap dengan daftar menu, poin pelanggan, dan panel admin. Dikerjakan sebagai projek skripsi S1 Sistem Informasi.',
+    points: [
+      'Reservasi meja dan ruangan dengan unggah bukti pembayaran.',
+      'Poin pelanggan dari reservasi yang dapat ditukar.',
+      'Panel admin untuk menu, kategori, ruangan, meja, reservasi, dan testimoni.',
+      'Daftar menu yang dapat diunduh sebagai PDF.',
+    ],
+    stack: ['PHP', 'Laravel 10', 'MySQL', 'Bootstrap 5'],
+    field: 'F&B · Reservasi',
+    image: '/projects/gezellig.webp',
+    gallery: [
+      { src: '/projects/gezellig-booking.webp', caption: 'Halaman reservasi meja' },
+      { src: '/projects/gezellig-menu.webp', caption: 'Daftar menu pelanggan' },
+      { src: '/projects/gezellig-dashboard.webp', caption: 'Dashboard admin' },
+      { src: '/projects/gezellig-admin-menu.webp', caption: 'Pengelolaan menu oleh admin' },
+    ],
   },
   {
     id: 'margo',
@@ -84,37 +117,11 @@ export const projects: readonly Project[] = [
     ],
     stack: ['PHP', 'CodeIgniter 4', 'JavaScript', 'Bootstrap'],
     field: 'Perhotelan',
-  },
-  {
-    id: 'toko',
-    year: '2024',
-    title: 'Toko Online',
-    kind: 'E-commerce multi-toko',
-    summary:
-      'Sistem pendaftaran toko dan dashboard analitik penjual, dibangun lewat bootcamp BuildWithAngga.',
-    points: [
-      'Backend Laravel dengan frontend Vue.js.',
-      'Integrasi API wilayah untuk ongkir dan Midtrans untuk pembayaran.',
+    image: '/projects/margo.webp',
+    gallery: [
+      { src: '/projects/margo-greeting.webp', caption: 'Layar sambutan di TV kamar' },
+      { src: '/projects/margo-cms.webp', caption: 'Dashboard CMS (data hotel lain disamarkan)' },
     ],
-    stack: ['Laravel', 'Vue.js', 'MySQL', 'Midtrans'],
-    field: 'E-commerce',
-    links: [
-      {
-        label: 'Kode di GitHub',
-        href: 'https://github.com/auliyaapri/Full-Stack-Web-Developer-Toko-Online',
-      },
-    ],
-  },
-  {
-    id: 'ebook',
-    year: '2023–24',
-    title: 'Ebook Online',
-    kind: 'Frontend toko buku digital',
-    summary: 'Frontend website ebook untuk pembaca dengan fokus pada alur pembayaran.',
-    points: ['Antarmuka Vue.js yang terhubung ke API Laravel.'],
-    stack: ['Vue.js', 'Laravel', 'Tailwind CSS'],
-    field: 'Edukasi · Toko digital',
-    links: [{ label: 'Kode di GitHub', href: 'https://github.com/auliyaapri/vue-ebook' }],
   },
 ];
 
@@ -132,7 +139,8 @@ export const skillGroups = [
 export const education = {
   school: 'Universitas Bina Sarana Informatika',
   major: 'S1 Sistem Informasi',
-  period: '2021 – sekarang',
+  period: '2021 – 2025',
+  graduated: 'Lulus 2025',
   gpa: 'IPK 3,88',
   notes: [
     'Sertifikat Kompetensi Pengembang Perangkat Lunak dari LSP UBSI (BNSP).',

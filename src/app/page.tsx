@@ -4,6 +4,8 @@ import { CountUp } from '@/components/CountUp';
 import { Icon } from '@/components/Icon';
 import { JsonLd } from '@/components/JsonLd';
 import { TopNav } from '@/components/TopNav';
+import Tilt3D from '@/components/Tilt3D';
+import ToolSphere from '@/components/ToolSphere';
 import { certificates, education, projects, skillGroups, tools } from '@/data/portfolio';
 import { siteConfig } from '@/lib/config';
 import { profilSchema } from '@/lib/schema';
@@ -102,7 +104,7 @@ function Svg({ d: path, className = 'size-5' }: { d: string; className?: string 
 
 export default function HomePage() {
   const [first, ...rest] = siteConfig.name.split(' ');
-  const featured = projects.filter((p) => p.image).slice(0, 4);
+  const featured = projects.filter((p) => p.image).slice(0, 5);
   const gpaPct = (3.88 / 4) * 100;
 
   return (
@@ -285,17 +287,19 @@ export default function HomePage() {
           <div className="mx-auto max-w-6xl px-5">
             <div className="reveal flex items-center justify-between">
               <h2 className="eyebrow">Projek unggulan</h2>
-              <a href="#semua-projek" className="eyebrow group flex items-center gap-2 text-[11px]">
-                Semua projek
-                <span className="transition-transform group-hover:translate-x-1">→</span>
-              </a>
+              {projects.length > featured.length && (
+                <a href="#semua-projek" className="eyebrow group flex items-center gap-2 text-[11px]">
+                  Semua projek
+                  <span className="transition-transform group-hover:translate-x-1">→</span>
+                </a>
+              )}
             </div>
-            <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-stagger>
+            <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-5" data-stagger>
               {featured.map((p) => (
+                <Tilt3D key={p.id} className="reveal">
                 <Link
-                  key={p.id}
                   href={`/projek/${p.id}`}
-                  className="panel reveal group overflow-hidden p-2 transition-all duration-500 hover:-translate-y-1.5 hover:shadow-xl"
+                  className="group block overflow-hidden p-2"
                 >
                   <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-surface-2">
                     <Image
@@ -314,6 +318,7 @@ export default function HomePage() {
                     <p className="mt-1 text-xs text-muted">{p.field}</p>
                   </div>
                 </Link>
+                </Tilt3D>
               ))}
             </div>
 
@@ -447,6 +452,7 @@ export default function HomePage() {
                 </span>
               </div>
               <p className="eyebrow mt-4 text-[10px] text-muted">dari 4,00 · {education.major}</p>
+              <p className="eyebrow mt-1 text-[10px] text-muted">{education.graduated}</p>
             </div>
           </div>
         </section>
@@ -501,27 +507,15 @@ export default function HomePage() {
               ))}
             </ol>
 
-            {/* Tools */}
-            <div className="relative mt-12 overflow-hidden" aria-label="Teknologi yang dikuasai">
-              <ul className="animate-marquee flex w-max gap-3 hover:[animation-play-state:paused]">
-                {[...tools, ...tools].map((t, i) => (
-                  <li
-                    key={i}
-                    aria-hidden={i >= tools.length}
-                    className="flex items-center gap-2 rounded-md border border-line bg-surface py-1.5 pr-4 pl-1.5 text-xs whitespace-nowrap"
-                  >
-                    <span
-                      className="grid size-6 place-items-center rounded font-display text-[10px] font-bold text-white"
-                      style={{ background: t.color === '#e5e5e5' ? '#333' : t.color }}
-                    >
-                      {t.abbr}
-                    </span>
-                    {t.name}
-                  </li>
-                ))}
-              </ul>
-              <div className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-background" />
-              <div className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-background" />
+            {/* Tools: bola 3D */}
+            <div className="reveal mt-14 grid items-center gap-8 lg:grid-cols-2">
+              <div>
+                <h3 className="eyebrow text-[11px]">Teknologi</h3>
+                <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted">
+                  Alat yang saya pakai sehari-hari. Arahkan kursor ke bola untuk memutarnya.
+                </p>
+              </div>
+              <ToolSphere tools={tools} />
             </div>
           </div>
         </section>

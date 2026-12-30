@@ -309,3 +309,30 @@ body {
     animation-range: entry 20% cover 50%;
   }
 }
+
+/* Kartu miring 3D */
+.tilt-3d {
+  position: relative;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 0.25s ease-out, box-shadow 0.4s;
+  will-change: transform;
+}
+.tilt-3d:hover {
+  box-shadow: 0 24px 40px -18px rgb(22 24 28 / 0.35);
+}
+.tilt-glare {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgb(255 255 255 / 0.45), transparent 55%);
+}
+.tilt-3d:hover .tilt-glare {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tilt-3d { transform: none; }
+}
