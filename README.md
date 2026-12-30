@@ -25,5 +25,5 @@ Setelah menambah projek, jalankan `npm run og`.
 
 ## Online
 
-Vercel membaca `vercel.json`. Alamat di sitemap, robots, dan kartu share mengikuti alamat produksi Vercel.
-Bila memakai domain sendiri, isi `NEXT_PUBLIC_SITE_URL` di pengaturan Vercel, lalu deploy ulang.
+https://auliya-apriwiguna.web.id (Cloudflare Pages, build `npm run build`, hasil `out`).
+Security headers diatur di `public/_headers`. Bila alamat berubah, ganti di `src/lib/config.ts`.

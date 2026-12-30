@@ -1,10 +1,7 @@
 // Konfigurasi situs portfolio. Nilai NEXT_PUBLIC_* bersifat publik (ikut ke browser), bukan secret.
 
-// Alamat situs: isi NEXT_PUBLIC_SITE_URL bila memakai domain sendiri.
-// Di Vercel, tanpa diisi pun alamat produksinya terbaca otomatis saat build.
-const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-const url =
-  process.env.NEXT_PUBLIC_SITE_URL || (vercel ? `https://${vercel}` : 'http://localhost:3000');
+// Alamat situs, dipakai di sitemap, robots, canonical, dan kartu share
+const url = process.env.NEXT_PUBLIC_SITE_URL || 'https://auliya-apriwiguna.web.id';
 
 export const siteConfig = {
   name: 'Auliya Apriwiguna',
