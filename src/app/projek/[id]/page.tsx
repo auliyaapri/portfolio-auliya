@@ -3,9 +3,11 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import { Icon } from '@/components/Icon';
+import { JsonLd } from '@/components/JsonLd';
 import { ProjectImage } from '@/components/ProjectImage';
 import { projects } from '@/data/portfolio';
 import { siteConfig } from '@/lib/config';
+import { ogProjek, projekSchema } from '@/lib/schema';
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -16,7 +18,24 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const p = projects.find((x) => x.id === id);
-  return p ? { title: `${p.title} | ${siteConfig.name}`, description: p.summary } : {};
+  if (!p) return {};
+  const title = `${p.title} | ${siteConfig.name}`;
+  const images = [{ url: ogProjek(p), width: 1200, height: 630, type: 'image/jpeg' }];
+  return {
+    title,
+    description: p.summary,
+    alternates: { canonical: `/projek/${p.id}` },
+    openGraph: {
+      type: 'article',
+      locale: 'id_ID',
+      siteName: siteConfig.name,
+      url: `/projek/${p.id}`,
+      title,
+      description: p.summary,
+      images,
+    },
+    twitter: { card: 'summary_large_image', images },
+  };
 }
 
 export default async function ProjectPage({ params }: Props) {
@@ -29,6 +48,7 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <main id="konten" className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-14">
+      <JsonLd data={projekSchema(p)} />
       <article className="panel p-6 sm:p-10">
         <Link
           href="/#projek"

@@ -13,6 +13,7 @@
     "typecheck": "tsc --noEmit",
     "format": "prettier --write .",
     "audit": "npm audit",
+    "og": "node --experimental-strip-types scripts/og.mjs",
     "optimize-images": "node scripts/optimize-images.mjs"
   },
   "dependencies": {

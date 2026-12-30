@@ -6,6 +6,9 @@ import { JsonLd } from '@/components/JsonLd';
 import { TopNav } from '@/components/TopNav';
 import { certificates, education, projects, skillGroups, tools } from '@/data/portfolio';
 import { siteConfig } from '@/lib/config';
+import { profilSchema } from '@/lib/schema';
+
+export const metadata = { alternates: { canonical: '/' } };
 
 const d = (ms: number) => ({ '--d': `${ms}ms` }) as React.CSSProperties;
 
@@ -98,25 +101,13 @@ function Svg({ d: path, className = 'size-5' }: { d: string; className?: string 
 }
 
 export default function HomePage() {
-  const personJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Person',
-    name: siteConfig.name,
-    jobTitle: siteConfig.role,
-    email: siteConfig.email,
-    url: siteConfig.url,
-    image: new URL('/profile/og.jpg', siteConfig.url).href,
-    sameAs: [siteConfig.linkedin, siteConfig.github],
-    alumniOf: { '@type': 'CollegeOrUniversity', name: education.school },
-  };
-
   const [first, ...rest] = siteConfig.name.split(' ');
   const featured = projects.filter((p) => p.image).slice(0, 4);
   const gpaPct = (3.88 / 4) * 100;
 
   return (
     <>
-      <JsonLd data={personJsonLd} />
+      <JsonLd data={profilSchema} />
       <TopNav name={siteConfig.name} />
 
       <main id="konten">

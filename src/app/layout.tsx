@@ -11,17 +11,19 @@ const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500'], variabl
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
-  title: `${siteConfig.name} | ${siteConfig.role}`,
+  title: `${siteConfig.name} | ${siteConfig.role} di Bekasi`,
+  authors: [{ name: siteConfig.name }],
   description: siteConfig.description,
   openGraph: {
     type: 'website',
     locale: 'id_ID',
     url: '/',
     siteName: siteConfig.name,
-    title: `${siteConfig.name} | ${siteConfig.role}`,
+    title: `${siteConfig.name} | ${siteConfig.role} di Bekasi`,
     description: siteConfig.description,
-    images: [{ url: '/profile/og.jpg', width: 600, height: 450, type: 'image/jpeg' }],
+    images: [{ url: '/og/beranda.jpg', width: 1200, height: 630, type: 'image/jpeg' }],
   },
+  twitter: { card: 'summary_large_image', images: ['/og/beranda.jpg'] },
 };
 
 export const viewport: Viewport = {
