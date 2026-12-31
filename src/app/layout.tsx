@@ -14,6 +14,8 @@ export const metadata: Metadata = {
   title: `${siteConfig.name} | ${siteConfig.role} di Bekasi`,
   authors: [{ name: siteConfig.name }],
   description: siteConfig.description,
+  // Bukti kepemilikan untuk Google Search Console; jangan dihapus
+  verification: { google: '-B2LkmXchhpVxIpS_B_cRHTsCZ8T2sE0eyusK8xWOpA' },
   openGraph: {
     type: 'website',
     locale: 'id_ID',
