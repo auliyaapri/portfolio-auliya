@@ -12,6 +12,7 @@ export const icons = {
   download: 'M12 3v12m0 0-5-5m5 5 5-5M4 19h16',
   arrow: 'M7 17 17 7M9 7h8v8',
   back: 'M15 6l-6 6 6 6',
+  next: 'M5 12h14M13 6l6 6-6 6',
   check: 'm5 12 5 5 9-10',
 } as const;
 

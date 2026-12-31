@@ -2,6 +2,8 @@
 
 // Navbar terang: menempel di atas, garis bawah biru di tautan aktif mengikuti seksi.
 import { useEffect, useState } from 'react';
+import { Icon } from './Icon';
+import { ThemeToggle } from './ThemeToggle';
 
 const links = [
   { id: 'beranda', label: 'Beranda' },
@@ -51,7 +53,7 @@ export function TopNav({ name }: { name: string }) {
             {first?.[0]}
             {rest[0]?.[0]}
           </span>
-          <span className="font-display text-sm tracking-[0.18em] uppercase">
+          <span className="hidden font-display text-sm tracking-[0.18em] uppercase min-[400px]:block">
             {first} <span className="text-muted">{rest.join(' ')}</span>
           </span>
         </a>
@@ -76,12 +78,13 @@ export function TopNav({ name }: { name: string }) {
         </nav>
 
         <div className="flex items-center gap-2">
+          <ThemeToggle />
           <a
             href="#kontak"
-            className="group hidden items-center gap-2 rounded-md border border-accent/60 px-4 py-2 text-xs font-semibold tracking-wider text-accent uppercase transition-colors hover:bg-accent hover:text-white sm:inline-flex"
+            className="group hidden items-center gap-2 rounded-md border border-accent/60 px-4 py-2 text-xs font-semibold tracking-wider text-accent uppercase transition-colors hover:bg-fill hover:text-white sm:inline-flex"
           >
             Mari ngobrol
-            <span className="transition-transform group-hover:translate-x-1">→</span>
+            <Icon name="next" className="size-3.5 transition-transform group-hover:translate-x-1" />
           </a>
           <button
             type="button"
@@ -106,7 +109,7 @@ export function TopNav({ name }: { name: string }) {
 
       {open && (
         <nav
-          className="mx-5 mt-3 flex flex-col border-t border-line pt-2 lg:hidden"
+          className="mx-5 mt-3 flex max-h-[calc(100dvh-5rem)] flex-col overflow-y-auto border-t border-line pt-2 lg:hidden"
           aria-label="Navigasi mobile"
         >
           {links.map((l) => (

@@ -15,7 +15,8 @@ export function RevealObserver() {
           observer.unobserve(entry.target);
         }
       },
-      { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+      // Batas atas dibuat sangat jauh: konten yang terlewat saat digulir cepat tetap dimunculkan
+      { rootMargin: '1000000px 0px -4% 0px', threshold: 0 },
     );
 
     const daftarkan = () => {

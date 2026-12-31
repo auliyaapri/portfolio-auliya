@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import { Icon } from '@/components/Icon';
 import { JsonLd } from '@/components/JsonLd';
+import { ThemeToggle } from '@/components/ThemeToggle';
 import { ProjectImage } from '@/components/ProjectImage';
 import { projects } from '@/data/portfolio';
 import { siteConfig } from '@/lib/config';
@@ -47,16 +48,19 @@ export default async function ProjectPage({ params }: Props) {
   const next = projects[(idx + 1) % projects.length] ?? p;
 
   return (
-    <main id="konten" className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-14">
+    <main id="konten" className="mx-auto max-w-4xl px-3 py-8 sm:px-6 sm:py-14">
       <JsonLd data={projekSchema(p)} />
-      <article className="panel p-6 sm:p-10">
-        <Link
-          href="/#projek"
-          className="inline-flex items-center gap-1.5 text-sm text-foreground/80 hover:text-accent"
-        >
-          <Icon name="back" />
-          Kembali ke Beranda
-        </Link>
+      <article className="panel p-4 sm:p-10">
+        <div className="flex items-center justify-between gap-3">
+          <Link
+            href="/#projek"
+            className="inline-flex items-center gap-1.5 text-sm text-foreground/80 hover:text-accent"
+          >
+            <Icon name="back" />
+            Kembali ke Beranda
+          </Link>
+          <ThemeToggle />
+        </div>
 
         <div className="rise mt-6">
           <ProjectImage src={p.image} title={p.title} />
@@ -65,7 +69,7 @@ export default async function ProjectPage({ params }: Props) {
         <p className="mt-8 inline-block rounded-full border border-accent/40 bg-accent/10 px-3 py-1 text-xs text-accent">
           Bidang: {p.field}
         </p>
-        <h1 className="mt-3 font-display text-4xl font-bold sm:text-5xl">{p.title}</h1>
+        <h1 className="mt-3 font-display text-3xl font-bold break-words sm:text-5xl">{p.title}</h1>
         <p className="mt-1 text-sm text-muted">
           {p.kind} · {p.year}
         </p>
@@ -91,7 +95,7 @@ export default async function ProjectPage({ params }: Props) {
                 alt={g.caption}
                 fill
                 className="object-cover object-top"
-                sizes="720px"
+                sizes="(max-width: 900px) 100vw, 60vw"
               />
             </div>
             <figcaption className="mt-2 text-xs text-muted">{g.caption}</figcaption>

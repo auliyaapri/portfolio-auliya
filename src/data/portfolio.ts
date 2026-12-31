@@ -38,9 +38,18 @@ export const projects: readonly Project[] = [
     image: '/projects/kawis.webp',
     gallery: [
       { src: '/projects/kawis-office.webp', caption: 'Halaman login CMS back-office' },
-      { src: '/projects/kawis-cms-dashboard.webp', caption: 'Dashboard CMS dan status sinkronisasi' },
-      { src: '/projects/kawis-cms-paket.webp', caption: 'Kelola paket bundling (harga disamarkan)' },
-      { src: '/projects/kawis-cms-kereta.webp', caption: 'Kelola produk kereta (data penjualan disamarkan)' },
+      {
+        src: '/projects/kawis-cms-dashboard.webp',
+        caption: 'Dashboard CMS dan status sinkronisasi',
+      },
+      {
+        src: '/projects/kawis-cms-paket.webp',
+        caption: 'Kelola paket bundling (harga disamarkan)',
+      },
+      {
+        src: '/projects/kawis-cms-kereta.webp',
+        caption: 'Kelola produk kereta (data penjualan disamarkan)',
+      },
     ],
   },
   {
@@ -98,7 +107,10 @@ export const projects: readonly Project[] = [
     gallery: [
       { src: '/projects/allgo-flight.webp', caption: 'Jadwal penerbangan kargo (data disamarkan)' },
       { src: '/projects/allgo-booking.webp', caption: 'Daftar booking kargo (data disamarkan)' },
-      { src: '/projects/allgo-maintenance.webp', caption: 'Dashboard maintenance pesawat (data disamarkan)' },
+      {
+        src: '/projects/allgo-maintenance.webp',
+        caption: 'Dashboard maintenance pesawat (data disamarkan)',
+      },
     ],
     links: [{ label: 'Buka demo', href: 'https://demo.allgo.co.id/login' }],
   },
@@ -155,7 +167,10 @@ export const skillGroups = [
   { name: 'Frontend', items: ['HTMX', 'Vue.js', 'Tailwind CSS', 'Bootstrap', 'JavaScript'] },
   { name: 'Database', items: ['PostgreSQL', 'SQLAlchemy', 'MySQL'] },
   { name: 'Integrasi', items: ['Midtrans', 'API vendor B2B', 'WeasyPrint (PDF)', 'APScheduler'] },
-  { name: 'DevOps & Keamanan', items: ['Jenkins (CI/CD)', 'Git', 'Web Security (CSRF, CSP, rate limiting)'] },
+  {
+    name: 'DevOps & Keamanan',
+    items: ['Jenkins (CI/CD)', 'Git', 'Web Security (CSRF, CSP, rate limiting)'],
+  },
 ] as const;
 
 export const education = {

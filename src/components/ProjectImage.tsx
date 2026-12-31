@@ -10,7 +10,7 @@ export function ProjectImage({ src, title }: { src?: string; title: string }) {
         <span className="size-2.5 rounded-full bg-red-400" />
         <span className="size-2.5 rounded-full bg-amber-400" />
         <span className="size-2.5 rounded-full bg-emerald-400" />
-        <span className="ml-3 truncate font-mono text-[11px] text-muted">{title}</span>
+        <span className="ml-3 truncate font-mono text-[0.75rem] text-muted">{title}</span>
       </div>
       <div className="relative aspect-[16/10] w-full overflow-hidden">
         {src ? (

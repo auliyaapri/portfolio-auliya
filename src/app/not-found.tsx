@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { Icon } from '@/components/Icon';
 
 export const metadata: Metadata = { title: '404 - Halaman Tidak Ditemukan' };
 
@@ -19,9 +20,10 @@ export default function NotFound() {
       <div className="mt-8">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 rounded-none border border-foreground bg-foreground px-6 py-3 font-mono text-xs uppercase tracking-wider text-background transition-colors hover:border-accent hover:bg-accent hover:text-white"
+          className="inline-flex items-center gap-2 rounded-none border border-foreground bg-foreground px-6 py-3 font-mono text-xs uppercase tracking-wider text-background transition-colors hover:border-accent hover:bg-fill hover:text-white"
         >
-          ← Kembali ke Beranda
+          <Icon name="back" />
+          Kembali ke Beranda
         </Link>
       </div>
     </main>

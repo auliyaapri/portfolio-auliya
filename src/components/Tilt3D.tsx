@@ -3,7 +3,13 @@
 import { useRef, type ReactNode } from 'react';
 
 // Kartu yang miring 3D mengikuti kursor, dengan kilau cahaya
-export default function Tilt3D({ children, className = '' }: { children: ReactNode; className?: string }) {
+export default function Tilt3D({
+  children,
+  className = '',
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
   const ref = useRef<HTMLDivElement>(null);
 
   const move = (e: React.PointerEvent) => {
@@ -28,7 +34,12 @@ export default function Tilt3D({ children, className = '' }: { children: ReactNo
 
   return (
     <div className={`[perspective:900px] ${className}`}>
-      <div ref={ref} onPointerMove={move} onPointerLeave={leave} className="tilt-3d panel rounded-xl">
+      <div
+        ref={ref}
+        onPointerMove={move}
+        onPointerLeave={leave}
+        className="tilt-3d panel h-full rounded-xl"
+      >
         {children}
         <span className="tilt-glare" aria-hidden="true" />
       </div>

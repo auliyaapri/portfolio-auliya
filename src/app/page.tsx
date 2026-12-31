@@ -130,19 +130,19 @@ export default function HomePage() {
                 Halo, saya
               </p>
               <h1
-                className="rise mt-2 font-display text-5xl leading-[0.95] font-bold tracking-tight uppercase sm:text-7xl"
+                className="rise mt-2 nama-besar font-display leading-[0.95] font-bold tracking-tight uppercase"
                 style={d(120)}
               >
                 {first} <span className="block text-accent">{rest.join(' ')}</span>
               </h1>
               <p
-                className="rise mt-5 font-display text-sm tracking-[0.35em] uppercase"
+                className="rise mt-5 font-display text-xs tracking-[0.2em] uppercase sm:text-sm sm:tracking-[0.35em]"
                 style={d(220)}
               >
                 {siteConfig.role}
               </p>
               <span
-                className="rise mt-8 block h-0.5 w-10 bg-accent"
+                className="rise mt-8 block h-0.5 w-10 bg-fill"
                 style={d(300)}
                 aria-hidden="true"
               />
@@ -154,10 +154,13 @@ export default function HomePage() {
               <div className="rise mt-9 flex flex-wrap items-center gap-6" style={d(460)}>
                 <a
                   href="#projek"
-                  className="shine group inline-flex items-center gap-3 rounded-md bg-accent px-6 py-3.5 text-xs font-semibold tracking-wider text-white uppercase shadow-lg shadow-accent/25 transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-accent/30"
+                  className="shine group inline-flex items-center gap-3 rounded-md bg-fill px-6 py-3.5 text-xs font-semibold tracking-wider text-white uppercase shadow-lg shadow-accent/25 transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-accent/30"
                 >
                   Lihat projek
-                  <span className="transition-transform group-hover:translate-x-1">→</span>
+                  <Icon
+                    name="next"
+                    className="size-4 transition-transform group-hover:translate-x-1"
+                  />
                 </a>
                 <a
                   href={siteConfig.cv}
@@ -165,7 +168,7 @@ export default function HomePage() {
                   className="group inline-flex items-center gap-2 text-xs font-semibold tracking-wider uppercase"
                 >
                   Download CV
-                  <span className="grid size-6 place-items-center rounded-full border border-foreground/40 transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-white">
+                  <span className="grid size-6 place-items-center rounded-full border border-foreground/40 transition-colors group-hover:border-accent group-hover:bg-fill group-hover:text-white">
                     <Icon name="download" className="size-3" />
                   </span>
                 </a>
@@ -221,12 +224,9 @@ export default function HomePage() {
                   className="[animation:dash_2.4s_0.6s_cubic-bezier(0.2,0.7,0.2,1)_forwards]"
                 />
               </svg>
-              <div
-                className="rise absolute inset-0 mix-blend-multiply [mask-image:radial-gradient(ellipse_62%_75%_at_50%_42%,black_55%,transparent_100%)]"
-                style={d(350)}
-              >
+              <div className="rise absolute inset-0 foto-pudar" style={d(350)}>
                 <Image
-                  src="/profile/foto.webp"
+                  src="/profile/foto-potong.webp"
                   alt={`Foto ${siteConfig.name}`}
                   fill
                   priority
@@ -237,10 +237,10 @@ export default function HomePage() {
 
               {/* Kartu info */}
               <div
-                className="panel rise animate-float-slow absolute top-[18%] -right-1 w-36 p-4 text-xs sm:right-0"
+                className="panel rise animate-float-slow absolute top-[3%] -right-1 w-32 p-3 sm:top-[18%] sm:w-36 sm:p-4 text-xs sm:right-0"
                 style={d(700)}
               >
-                <p className="eyebrow text-[10px] text-muted">Berbasis di</p>
+                <p className="eyebrow text-[0.6875rem] text-muted">Berbasis di</p>
                 <p className="mt-1 font-medium">{siteConfig.location}</p>
               </div>
               <div
@@ -288,36 +288,65 @@ export default function HomePage() {
             <div className="reveal flex items-center justify-between">
               <h2 className="eyebrow">Projek unggulan</h2>
               {projects.length > featured.length && (
-                <a href="#semua-projek" className="eyebrow group flex items-center gap-2 text-[11px]">
+                <a
+                  href="#semua-projek"
+                  className="eyebrow group flex items-center gap-2 text-[0.75rem]"
+                >
                   Semua projek
-                  <span className="transition-transform group-hover:translate-x-1">→</span>
+                  <Icon
+                    name="next"
+                    className="size-4 transition-transform group-hover:translate-x-1"
+                  />
                 </a>
               )}
             </div>
-            <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-5" data-stagger>
-              {featured.map((p) => (
-                <Tilt3D key={p.id} className="reveal">
-                <Link
-                  href={`/projek/${p.id}`}
-                  className="group block overflow-hidden p-2"
-                >
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-surface-2">
-                    <Image
-                      src={p.image!}
-                      alt={`Tampilan halaman awal ${p.title}`}
-                      fill
-                      className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 280px"
-                    />
-                    <span className="absolute right-2 bottom-2 grid size-8 translate-y-2 place-items-center rounded-full bg-white text-foreground opacity-0 shadow transition-all group-hover:translate-y-0 group-hover:opacity-100">
-                      <Icon name="arrow" className="size-3.5" />
-                    </span>
-                  </div>
-                  <div className="px-2 pt-3 pb-2">
-                    <h3 className="eyebrow text-[11px]">{p.title}</h3>
-                    <p className="mt-1 text-xs text-muted">{p.field}</p>
-                  </div>
-                </Link>
+            {/* Projek pertama paling besar, sisanya mengisi dua baris di sampingnya */}
+            <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-stagger>
+              {featured.map((p, i) => (
+                <Tilt3D key={p.id} className={`reveal ${i ? '' : 'sm:col-span-2 lg:row-span-2'}`}>
+                  <Link
+                    href={`/projek/${p.id}`}
+                    className="group flex h-full flex-col overflow-hidden p-2"
+                  >
+                    <div
+                      className={`relative overflow-hidden rounded-lg bg-surface-2 ${i ? 'aspect-[4/3]' : 'aspect-[16/10]'}`}
+                    >
+                      <Image
+                        src={p.image!}
+                        alt={`Tampilan halaman awal ${p.title}`}
+                        fill
+                        className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                        sizes="(max-width: 640px) 100vw, 50vw"
+                      />
+                      <span className="absolute right-2 bottom-2 grid size-8 translate-y-2 place-items-center rounded-full bg-white text-[#16181c] opacity-0 shadow transition-all group-hover:translate-y-0 group-hover:opacity-100">
+                        <Icon name="arrow" className="size-3.5" />
+                      </span>
+                    </div>
+                    {i ? (
+                      <div className="px-2 pt-3 pb-2">
+                        <h3 className="font-display text-sm font-semibold">{p.title}</h3>
+                        <p className="mt-1 text-xs text-muted">{p.field}</p>
+                      </div>
+                    ) : (
+                      <div className="flex grow flex-col px-3 pt-5 pb-3">
+                        <p className="text-xs text-accent">{p.kind}</p>
+                        <h3 className="mt-1 font-display text-xl font-bold sm:text-2xl">
+                          {p.title}
+                        </h3>
+                        <p className="mt-2 text-sm leading-relaxed text-muted">{p.summary}</p>
+                        <ul className="mt-auto flex flex-wrap gap-1.5 pt-4">
+                          {p.stack.slice(0, 5).map((t) => (
+                            <li
+                              key={t}
+                              className="rounded-full border border-line bg-surface-2 px-2.5 py-1 font-mono text-[0.6875rem]"
+                            >
+                              {t}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                  </Link>
                 </Tilt3D>
               ))}
             </div>
@@ -338,9 +367,10 @@ export default function HomePage() {
                           {p.field} · {p.year}
                         </span>
                       </span>
-                      <span className="text-muted transition-all group-hover:translate-x-1 group-hover:text-accent">
-                        →
-                      </span>
+                      <Icon
+                        name="next"
+                        className="size-4 shrink-0 text-muted transition-all group-hover:translate-x-1 group-hover:text-accent"
+                      />
                     </Link>
                   </li>
                 ))}
@@ -359,16 +389,16 @@ export default function HomePage() {
               </p>
             </div>
             <ul
-              className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-line"
+              className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-0 lg:divide-x lg:divide-line"
               data-stagger
             >
               {services.map((s) => (
-                <li key={s.title} className="reveal group lg:pl-6 lg:first:pl-0">
+                <li key={s.title} className="reveal group lg:px-5 lg:first:pl-0 lg:last:pr-0">
                   <div className="flex items-center gap-3">
-                    <span className="grid size-10 place-items-center rounded-md border border-sage-deep/30 bg-sage/25 text-sage-deep transition-all duration-500 group-hover:rotate-6 group-hover:bg-accent group-hover:text-white">
+                    <span className="grid size-10 place-items-center rounded-md border border-sage-deep/30 bg-sage/25 text-sage-deep transition-all duration-500 group-hover:rotate-6 group-hover:bg-fill group-hover:text-white">
                       <Svg d={s.icon} />
                     </span>
-                    <h3 className="eyebrow text-[11px]">{s.title}</h3>
+                    <h3 className="eyebrow text-[0.75rem]">{s.title}</h3>
                   </div>
                   <p className="mt-3 text-sm leading-relaxed text-muted">{s.text}</p>
                 </li>
@@ -382,13 +412,13 @@ export default function HomePage() {
           <div className="mx-auto grid max-w-6xl items-stretch gap-6 px-5 lg:grid-cols-[1.1fr_1.4fr_0.9fr]">
             <div className="reveal reveal-left">
               <h2 className="eyebrow">Sistem saya dipakai oleh</h2>
-              <ul className="mt-6 grid grid-cols-2 gap-x-6 gap-y-5" data-stagger>
+              <ul className="mt-6 grid gap-x-6 gap-y-5 min-[340px]:grid-cols-2" data-stagger>
                 {users.map((u) => (
                   <li
                     key={u}
-                    className="reveal flex items-center gap-2 font-display text-sm font-semibold tracking-wide text-foreground/75 transition-colors hover:text-accent"
+                    className="reveal flex items-center gap-2 font-display text-sm font-semibold tracking-wide text-foreground/75 transition-colors hover:text-accent min-w-0"
                   >
-                    <span className="grid size-5 place-items-center rounded-sm border border-current text-[10px]">
+                    <span className="grid size-5 place-items-center rounded-sm border border-current text-[0.6875rem]">
                       {u[0]}
                     </span>
                     {u}
@@ -398,7 +428,7 @@ export default function HomePage() {
             </div>
 
             <figure className="reveal flex flex-col justify-between rounded-xl bg-sage p-8 text-[#1d2219]">
-              <span className="font-display text-5xl leading-none text-white/80" aria-hidden="true">
+              <span className="font-display text-5xl leading-none text-white/85" aria-hidden="true">
                 “
               </span>
               <blockquote className="mt-2 text-lg leading-relaxed">
@@ -423,7 +453,7 @@ export default function HomePage() {
             </figure>
 
             <div className="panel reveal reveal-right flex flex-col items-center justify-center p-6 text-center">
-              <p className="eyebrow text-[11px]">Indeks prestasi</p>
+              <p className="eyebrow text-[0.75rem]">Indeks prestasi</p>
               <div className="relative mt-4 size-32">
                 <svg viewBox="0 0 120 120" className="size-full -rotate-90" aria-hidden="true">
                   <circle
@@ -451,8 +481,10 @@ export default function HomePage() {
                   3,88
                 </span>
               </div>
-              <p className="eyebrow mt-4 text-[10px] text-muted">dari 4,00 · {education.major}</p>
-              <p className="eyebrow mt-1 text-[10px] text-muted">{education.graduated}</p>
+              <p className="eyebrow mt-4 text-[0.6875rem] text-muted">
+                dari 4,00 · {education.major}
+              </p>
+              <p className="eyebrow mt-1 text-[0.6875rem] text-muted">{education.graduated}</p>
             </div>
           </div>
         </section>
@@ -464,7 +496,7 @@ export default function HomePage() {
         >
           <svg
             viewBox="0 0 400 400"
-            className="animate-spin-slow pointer-events-none absolute top-1/2 -right-32 hidden w-[420px] -translate-y-1/2 text-foreground/10 lg:block"
+            className="animate-spin-slow pointer-events-none absolute top-1/2 -right-32 hidden w-[26rem] -translate-y-1/2 text-foreground/10 lg:block"
             aria-hidden="true"
           >
             <circle cx="200" cy="200" r="190" fill="none" stroke="currentColor" />
@@ -491,11 +523,11 @@ export default function HomePage() {
               />
               {steps.map((s, i) => (
                 <li key={s.title} className="reveal relative">
-                  <span className="relative z-10 mx-auto hidden size-6 place-items-center rounded-full border border-foreground/25 bg-background text-[10px] text-muted lg:grid">
+                  <span className="relative z-10 mx-auto hidden size-6 place-items-center rounded-full border border-foreground/25 bg-background text-[0.6875rem] text-muted lg:grid">
                     {i + 1}
                   </span>
                   <div className="panel group mt-5 p-4 transition-all duration-500 hover:-translate-y-1.5 hover:border-accent/40">
-                    <h3 className="eyebrow flex items-center gap-2 text-[11px]">
+                    <h3 className="eyebrow flex items-center gap-2 text-[0.75rem]">
                       <span className="text-accent transition-transform duration-500 group-hover:scale-125">
                         <Svg d={s.icon} className="size-4" />
                       </span>
@@ -510,9 +542,9 @@ export default function HomePage() {
             {/* Tools: bola 3D */}
             <div className="reveal mt-14 grid items-center gap-8 lg:grid-cols-2">
               <div>
-                <h3 className="eyebrow text-[11px]">Teknologi</h3>
+                <h3 className="eyebrow text-[0.75rem]">Teknologi</h3>
                 <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted">
-                  Alat yang saya pakai sehari-hari. Arahkan kursor ke bola untuk memutarnya.
+                  Alat yang saya pakai sehari-hari. Putar bolanya dengan kursor atau jari.
                 </p>
               </div>
               <ToolSphere tools={tools} />
@@ -521,14 +553,14 @@ export default function HomePage() {
         </section>
 
         {/* ================= PITA STATISTIK ================= */}
-        <section aria-label="Statistik" className="bg-sage-deep text-white">
+        <section aria-label="Statistik" className="bg-band text-white">
           <dl
-            className="mx-auto grid max-w-6xl grid-cols-2 gap-8 px-5 py-8 lg:grid-cols-4"
+            className="mx-auto grid max-w-6xl gap-8 px-5 py-8 min-[340px]:grid-cols-2 lg:grid-cols-4"
             data-stagger
           >
             {stats.map((x) => (
               <div key={x.l} className="reveal flex items-center gap-4">
-                <span className="text-white/80">
+                <span className="text-white/85">
                   <Svg d={x.icon} className="size-7" />
                 </span>
                 <div>
@@ -536,7 +568,7 @@ export default function HomePage() {
                   <dd className="font-display text-2xl font-bold">
                     <CountUp to={x.n} suffix={x.s} decimals={x.n % 1 ? 2 : 0} />
                   </dd>
-                  <dd aria-hidden="true" className="eyebrow text-[10px] text-white/80">
+                  <dd aria-hidden="true" className="eyebrow text-[0.6875rem] text-white/85">
                     {x.l}
                   </dd>
                 </div>
@@ -558,7 +590,10 @@ export default function HomePage() {
               <ul className="mt-6 space-y-3 text-sm">
                 <li className="flex items-center gap-3">
                   <Icon name="mail" className="size-4 text-accent" />
-                  <a href={`mailto:${siteConfig.email}`} className="hover:text-accent">
+                  <a
+                    href={`mailto:${siteConfig.email}`}
+                    className="min-w-0 break-all hover:text-accent"
+                  >
                     {siteConfig.email}
                   </a>
                 </li>
@@ -600,16 +635,17 @@ export default function HomePage() {
                     })}
                     className="group flex h-full items-center gap-3 rounded-md border border-line bg-surface px-4 py-3.5 transition-all hover:border-accent hover:shadow-md"
                   >
-                    <span className="grid size-9 place-items-center rounded-md bg-surface-2 transition-colors group-hover:bg-accent group-hover:text-white">
+                    <span className="grid size-9 place-items-center rounded-md bg-surface-2 transition-colors group-hover:bg-fill group-hover:text-white">
                       <Icon name={c.icon as 'mail'} />
                     </span>
-                    <span>
+                    <span className="min-w-0">
                       <span className="block text-sm font-semibold">{c.label}</span>
                       <span className="text-xs text-muted">{c.sub}</span>
                     </span>
-                    <span className="ml-auto text-muted transition-all group-hover:translate-x-1 group-hover:text-accent">
-                      →
-                    </span>
+                    <Icon
+                      name="next"
+                      className="ml-auto size-4 shrink-0 text-muted transition-all group-hover:translate-x-1 group-hover:text-accent"
+                    />
                   </a>
                 </li>
               ))}
@@ -617,7 +653,7 @@ export default function HomePage() {
                 <a
                   href={siteConfig.cv}
                   download
-                  className="shine flex items-center justify-center gap-2 rounded-md bg-accent py-3 text-xs font-semibold tracking-wider text-white uppercase transition-transform hover:-translate-y-0.5"
+                  className="shine flex items-center justify-center gap-2 rounded-md bg-fill py-3 text-xs font-semibold tracking-wider text-white uppercase transition-transform hover:-translate-y-0.5"
                 >
                   Download CV
                   <Icon name="download" className="size-3.5" />
@@ -635,7 +671,7 @@ export default function HomePage() {
                   sizes="320px"
                 />
               </div>
-              <p className="eyebrow flex items-start gap-2 text-[11px]">
+              <p className="eyebrow flex items-start gap-2 text-[0.75rem]">
                 <span className="mt-1 size-1.5 shrink-0 rounded-full bg-emerald-500" />
                 Siap untuk posisi full-time & kontrak
               </p>
@@ -659,13 +695,13 @@ export default function HomePage() {
               </span>
               {first}
             </p>
-            <p className="eyebrow mt-2 text-[10px]">{siteConfig.role}</p>
+            <p className="eyebrow mt-2 text-[0.6875rem]">{siteConfig.role}</p>
             <p className="mt-6 text-xs">
               © {new Date().getFullYear()} {siteConfig.name}
             </p>
           </div>
           <nav aria-label="Navigasi footer">
-            <p className="eyebrow text-[11px] text-white">Navigasi</p>
+            <p className="eyebrow text-[0.75rem] text-white">Navigasi</p>
             <ul className="mt-3 grid grid-cols-2 gap-1.5 text-sm">
               {[
                 ['#beranda', 'Beranda'],
@@ -683,7 +719,7 @@ export default function HomePage() {
             </ul>
           </nav>
           <div>
-            <p className="eyebrow text-[11px] text-white">Ikuti saya</p>
+            <p className="eyebrow text-[0.75rem] text-white">Ikuti saya</p>
             <ul className="mt-3 space-y-1.5 text-sm">
               <li>
                 <a
@@ -708,14 +744,14 @@ export default function HomePage() {
             </ul>
           </div>
           <div>
-            <p className="eyebrow text-[11px] text-white">CV lengkap</p>
+            <p className="eyebrow text-[0.75rem] text-white">CV lengkap</p>
             <p className="mt-3 text-sm">
               Riwayat kerja, pendidikan, dan sertifikat dalam satu PDF.
             </p>
             <a
               href={siteConfig.cv}
               download
-              className="mt-4 inline-flex items-center gap-2 rounded-md bg-accent px-4 py-2 text-xs font-semibold text-white hover:bg-[#2d5ff0]"
+              className="mt-4 inline-flex items-center gap-2 rounded-md bg-fill px-4 py-2 text-xs font-semibold text-white hover:brightness-110"
             >
               <Icon name="download" className="size-3.5" />
               Download CV

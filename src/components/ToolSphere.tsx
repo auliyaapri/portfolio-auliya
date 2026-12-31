@@ -4,6 +4,15 @@ import { useEffect, useRef } from 'react';
 
 type Tool = { name: string; abbr: string; color: string };
 
+// Huruf gelap di atas warna cerah, putih di atas warna gelap, supaya selalu terbaca
+const warnaHuruf = (hex: string) => {
+  const [r = 0, g = 0, b = 0] = [1, 3, 5].map((i) => {
+    const v = parseInt(hex.slice(i, i + 2), 16) / 255;
+    return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.18 ? '#0b0c0e' : '#fff';
+};
+
 // Bola 3D berisi teknologi; berputar sendiri dan bisa diarahkan dengan kursor
 export default function ToolSphere({ tools }: { tools: readonly Tool[] }) {
   const box = useRef<HTMLDivElement>(null);
@@ -31,7 +40,10 @@ export default function ToolSphere({ tools }: { tools: readonly Tool[] }) {
 
     const draw = () => {
       const R = el.clientWidth * 0.38;
-      const cx = Math.cos(ax), sx = Math.sin(ax), cy = Math.cos(ay), sy = Math.sin(ay);
+      const cx = Math.cos(ax),
+        sx = Math.sin(ax),
+        cy = Math.cos(ay),
+        sy = Math.sin(ay);
       pts.forEach(([x, y, z], i) => {
         const x1 = x * cy + z * sy;
         const z1 = -x * sy + z * cy;
@@ -83,8 +95,11 @@ export default function ToolSphere({ tools }: { tools: readonly Tool[] }) {
   }, [tools]);
 
   return (
-    <div ref={box} className="relative mx-auto aspect-square w-full max-w-[380px]">
-      <div className="absolute inset-[12%] rounded-full bg-[radial-gradient(circle_at_35%_30%,var(--color-surface),var(--color-sage)_70%)] opacity-40" aria-hidden="true" />
+    <div ref={box} className="relative mx-auto aspect-square w-full max-w-[24rem]">
+      <div
+        className="absolute inset-[12%] rounded-full bg-[radial-gradient(circle_at_35%_30%,var(--color-surface),var(--color-sage)_70%)] opacity-40"
+        aria-hidden="true"
+      />
       <ul aria-label="Teknologi yang dikuasai">
         {tools.map((t, i) => (
           <li
@@ -95,8 +110,8 @@ export default function ToolSphere({ tools }: { tools: readonly Tool[] }) {
             className="absolute top-1/2 left-1/2 flex items-center gap-1.5 rounded-full border border-line bg-surface py-1 pr-3 pl-1 text-xs whitespace-nowrap shadow-sm will-change-transform"
           >
             <span
-              className="grid size-6 place-items-center rounded-full font-display text-[10px] font-bold text-white"
-              style={{ background: t.color === '#e5e5e5' ? '#333' : t.color }}
+              className="grid size-6 place-items-center rounded-full font-display text-[0.6875rem] font-bold"
+              style={{ background: t.color, color: warnaHuruf(t.color) }}
             >
               {t.abbr}
             </span>
