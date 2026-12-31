@@ -7,12 +7,6 @@ export function RevealObserver() {
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    document.querySelectorAll<HTMLElement>('[data-stagger]').forEach((parent) => {
-      Array.from(parent.children).forEach((child, i) => {
-        (child as HTMLElement).style.setProperty('--reveal-delay', `${i * 120}ms`);
-      });
-    });
-
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -24,10 +18,34 @@ export function RevealObserver() {
       { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
     );
 
-    document.querySelectorAll<HTMLElement>('.reveal').forEach((el) => observer.observe(el));
+    const daftarkan = () => {
+      document.querySelectorAll<HTMLElement>('[data-stagger]').forEach((parent) => {
+        Array.from(parent.children).forEach((child, i) => {
+          (child as HTMLElement).style.setProperty('--reveal-delay', `${i * 120}ms`);
+        });
+      });
+      document
+        .querySelectorAll<HTMLElement>('.reveal:not(.is-visible)')
+        .forEach((el) => observer.observe(el));
+    };
+    daftarkan();
     document.documentElement.classList.add('reveal-ready');
 
-    return () => observer.disconnect();
+    // Komponen ini hidup di layout, jadi isi halaman baru saat pindah halaman harus didaftarkan lagi.
+    const isiBaru = new MutationObserver((perubahan) => {
+      const ada = perubahan.some((p) =>
+        Array.from(p.addedNodes).some(
+          (n) => n instanceof Element && (n.matches('.reveal') || n.querySelector('.reveal')),
+        ),
+      );
+      if (ada) daftarkan();
+    });
+    isiBaru.observe(document.body, { childList: true, subtree: true });
+
+    return () => {
+      isiBaru.disconnect();
+      observer.disconnect();
+    };
   }, []);
 
   return null;
